@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMRAI RESORT & CAMPING</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a2e1f;
+            --primary-light: #2d4a35;
+            --accent-gold: #d4af37;
+            --accent-cream: #f5f0e6;
+            --text-dark: #333;
+            --text-light: #fff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--accent-cream);
+            overflow-x: hidden;
+        }
+
+        .accent-gold {
+            color: var(--accent-gold) !important;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: rgba(245, 240, 230, 0.95);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.75rem 0;
+            background-color: rgba(245, 240, 230, 0.98);
+        }
+        
+        .nav-link {
+            color: var(--primary-dark);
+            font-weight: 600;
+            margin: 0 0.75rem;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.05rem;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-gold);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section with Video Background */
+        .hero-section {
+            height: 100vh;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 46, 31, 0.6);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            width: 100%;
+        }
+        
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05rem;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        /* Section Styles */
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            color: var(--primary-dark);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 5rem;
+            height: 0.2rem;
+            background: var(--accent-gold);
+            bottom: -0.75rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .about-section, .services-section, .accommodation-section, .gallery-section, .contact-section {
+            padding: clamp(3rem, 6vw, 5rem) 0;
+        }
+        
+        /* Service Cards */
+        .service-card {
+            border: none;
+            border-radius: 0.625rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 24rem;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-0.625rem);
+            box-shadow: 0 0.9375rem 1.875rem rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-icon {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* Accommodation Cards */
+        .accommodation-card {
+            border: none;
+            border-radius: 0.625rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 24rem;
+        }
+        
+        .accommodation-card:hover {
+            transform: translateY(-0.625rem);
+            box-shadow: 0 0.9375rem 1.875rem rgba(0, 0, 0, 0.15);
+        }
+        
+        .accommodation-img {
+            height: 14rem;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .price-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 0.3125rem 0.9375rem;
+            border-radius: 1.875rem;
+            font-weight: 700;
+        }
+        
+        /* Enhanced Gallery Section Styles */
+        .gallery-section {
+            padding: clamp(3rem, 6vw, 5rem) 0;
+            background-color: var(--accent-cream);
+        }
+
+        .gallery-filter {
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-filter {
+            background-color: white;
+            border: 1px solid var(--primary-dark);
+            color: var(--primary-dark);
+            border-radius: 2rem;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 0.25rem;
+        }
+
+        .btn-filter:hover,
+        .btn-filter.active {
+            background-color: var(--primary-dark);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .gallery-card {
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            height: 100%;
+            background-color: white;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-0.5rem);
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-media {
+            position: relative;
+            overflow: hidden;
+            height: 16rem;
+            width: 100%;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+            display: block;
+        }
+
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(26, 46, 31, 0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-content {
+            width: 100%;
+            color: white;
+        }
+
+        .gallery-badge {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-title {
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .gallery-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--primary-dark);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-action:hover {
+            background-color: var(--accent-gold);
+            transform: scale(1.1);
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 1rem;
+            overflow: hidden;
+            border: none;
+        }
+
+        .modal-header {
+            background-color: var(--primary-dark);
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+        #modalVideo {
+            border-radius: 0.5rem;
+            max-height: 70vh;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            font-size: 1.75rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.75rem;
+        }
+        
+        /* Sticky WhatsApp and Contact Buttons */
+        .fab-button {
+            position: fixed;
+            right: 1.25rem;
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--primary-dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+        
+        .fab-button.whatsapp {
+            bottom: 8rem;
+        }
+        
+        .fab-button.contact {
+            bottom: 4.5rem;
+        }
+        
+        .fab-button:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-0.3125rem);
+        }
+        
+        .fab-button.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-links h5 {
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.625rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 0.3125rem;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 2.5rem;
+            margin-right: 0.625rem;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-0.3125rem);
+            color: var(--primary-dark);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--primary-dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .back-to-top:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(1.25rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Custom Modal */
+        .custom-modal {
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            background-color: #fffaf3;
+            position: relative;
+        }
+
+        .modal-img {
+            border-radius: 12px;
+            width: 80%;
+            max-width: 200px;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 1px solid #ccc;
+        }
+
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 5px rgba(13,110,253,0.3);
+        }
+
+        /* Enhanced Mobile Gallery Styles */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: clamp(1.75rem, 4vw, 3rem);
+            }
+            .hero-subtitle {
+                font-size: clamp(0.8rem, 2vw, 1.1rem);
+            }
+            .service-icon, .accommodation-img {
+                height: 11rem;
+            }
+            .gallery-media {
+                height: 14rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero-section {
+                height: 80vh;
+                min-height: 360px;
+            }
+            .navbar-collapse {
+                background-color: var(--accent-cream);
+                padding: 1rem;
+                margin-top: 0.5rem;
+                border-radius: 0.3125rem;
+                box-shadow: var(--shadow);
+            }
+            .nav-link {
+                margin: 0.5rem 0;
+                font-size: 1rem;
+            }
+            .service-card, .accommodation-card {
+                min-height: 22rem;
+            }
+            .service-icon, .accommodation-img {
+                height: 10rem;
+            }
+            .gallery-media {
+                height: 12rem;
+            }
+            .gallery-filter {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .btn-filter {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 70vh;
+                min-height: 320px;
+            }
+            .hero-title {
+                font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+            }
+            .hero-subtitle {
+                font-size: clamp(0.75rem, 2vw, 1rem);
+            }
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+            }
+            .service-card, .accommodation-card {
+                min-height: 20rem;
+            }
+            .service-icon, .accommodation-img {
+                height: 9rem;
+            }
+            
+            /* Enhanced Mobile Gallery Cards */
+            .gallery-media {
+                height: 16rem; /* Increased height for mobile */
+            }
+            
+            .gallery-overlay {
+                padding: 0.75rem;
+                opacity: 1;
+                background: linear-gradient(to bottom, transparent 0%, rgba(26, 46, 31, 0.5) 100%);
+            }
+            
+            .gallery-title {
+                font-size: 0.9rem;
+            }
+            
+            .btn-action {
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.8rem;
+            }
+            .btn-primary {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section {
+                height: 60vh;
+                min-height: 280px;
+            }
+            .hero-title {
+                font-size: clamp(1.25rem, 3vw, 1.75rem);
+            }
+            .hero-subtitle {
+                font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+            }
+            .navbar-brand img {
+                height: 2rem;
+            }
+            .logo-text {
+                font-size: 1rem;
+            }
+            .service-card, .accommodation-card {
+                min-height: 18rem;
+            }
+            .service-icon, .accommodation-img {
+                height: 8rem;
+            }
+            
+            /* Further Enhanced Mobile Gallery Cards */
+            .gallery-media {
+                height: 18rem; /* Even more height for small mobile */
+            }
+            
+            .gallery-overlay {
+                padding: 0.5rem;
+            }
+            
+            .gallery-badge {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.6rem;
+            }
+            
+            .gallery-title {
+                font-size: 0.8rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .btn-filter {
+                padding: 0.35rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            .fab-button {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1rem;
+            }
+            .fab-button.whatsapp {
+                bottom: 7rem;
+            }
+            .fab-button.contact {
+                bottom: 4rem;
+            }
+            .back-to-top {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1rem;
+                bottom: 1rem;
+            }
+            
+            /* Mobile modal adjustments */
+            .modal-dialog {
+                margin: 1rem;
+            }
+
+            .modal-img {
+                width: 70%;
+                max-width: 150px;
+            }
+
+            .btn {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-section {
+                height: 50vh;
+                min-height: 240px;
+            }
+            .hero-title {
+                font-size: clamp(1rem, 2.5vw, 1.5rem);
+            }
+            .hero-subtitle {
+                font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+            }
+            .service-card, .accommodation-card {
+                min-height: 16rem;
+            }
+            .service-icon, .accommodation-img {
+                height: 7rem;
+            }
+            
+            /* Maximum height for very small screens */
+            .gallery-media {
+                height: 16rem;
+            }
+            
+            .gallery-card {
+                margin-bottom: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="./assets/logo.jpg" alt="AMRAI RESORT & CAMPING Logo" height="40" class="d-inline-block align-top">
+                <span class="logo-text">AMRAI <span>RESORT & CAMPING</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accommodation">Stays</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary" href="#contact">Book Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero-section" id="home">
+        <video class="video-background" autoplay muted loop playsinline preload="auto">
+            <source src="bg.MOV" type="video/mp4">
+            <img src="./images/hero-fallback.jpg" alt="Resort Background" style="width: 100%; height: 100%; object-fit: cover;">
+        </video>
+        <div class="video-overlay"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center hero-content">
+                    <h1 class="hero-title">Experience Nature's Luxury</h1>
+                    <p class="hero-subtitle">Discover the perfect blend of comfort and adventure at AMRAI RESORT & CAMPING</p>
+                    <a href="#accommodation" class="btn btn-primary me-2">Explore Stays</a>
+                    <a href="#contact" class="btn btn-primary">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="section-title text-center text-lg-start">About Our Resort</h2>
+                    <p class="lead">Nestled amidst lush greenery and breathtaking landscapes, AMRAI RESORT & CAMPING offers an unparalleled experience of luxury and tranquility.</p>
+                    <p>Founded with a vision to blend modern comfort with nature's beauty, our resort provides exceptional hospitality to guests from around the world. We pride ourselves on creating memorable experiences through our world-class amenities and personalized services.</p>
+                    <p>Our expansive property features a variety of accommodation options, from luxurious cottages to adventurous tent stays, all designed to harmonize with the natural surroundings while offering modern comforts.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Eco-friendly Resort</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>24/7 Security</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Free WiFi</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Bonfire</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Camping</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Swimming Pool</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Indoor/Outdoor Activities</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Water Fountain and Rain Dance</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-check-circle me-2 accent-gold"></i>
+                                <span>Restaurant with Multi-Cuisine</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <img src="./assets/delux.jpeg" alt="Resort View" class="img-fluid rounded shadow animate delay-02" loading="lazy">
+                        </div>
+                        <div class="col-6">
+                              <img src="./assets/cottage.jpeg" alt="Resort Pool" class="img-fluid rounded shadow animate delay-04 img-full-height" loading="lazy">
+                        </div>
+                        <div class="col-12">
+                             <img src="./assets/swimmingpool.jpeg" alt="Resort Dining" class="img-fluid rounded shadow animate delay-06" style="height: 25em; width: 100%" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Our Services</h2>
+                    <p class="lead mb-5">We offer a wide range of premium services to make your stay unforgettable</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card service-card h-100 animate">
+                        <div class="card-body text-center p-4">
+                            <img src="./assets/swimmingpool.jpeg" class="service-icon" alt="Luxury Swimming Pool" loading="lazy">
+                            <h4 class="mb-3">Luxury Swimming Pool</h4>
+                            <p>Enjoy our Olympic-sized swimming pool with mesmerizing fountain displays. The pool area features comfortable loungers, poolside service, and a separate kids' section.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card service-card h-100 animate" style="animation-delay: 0.2s;">
+                        <div class="card-body text-center p-4">
+                            <img src="./assets/dining.jpeg" class="service-icon" alt="Gourmet Dining" loading="lazy">
+                            <h4 class="mb-3">Gourmet Dining</h4>
+                            <p>Experience our exquisite culinary offerings with both vegetarian and non-vegetarian thali options prepared by our award-winning chefs using locally-sourced ingredients.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card service-card h-100 animate" style="animation-delay: 0.4s;">
+                        <div class="card-body text-center p-4">
+                            <img src="./assets/music.jpeg" class="service-icon" alt="Live Music & Events" loading="lazy">
+                            <h4 class="mb-3">Live Music & Events</h4>
+                            <p>Be entertained by our nightly live music performances featuring local and international artists. We also host special cultural events and themed parties throughout the year.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card service-card h-100 animate" style="animation-delay: 0.6s;">
+                        <div class="card-body text-center p-4">
+                            <img src="./assets/game.jpeg" class="service-icon" alt="Indoor/Outdoor Games" loading="lazy">
+                            <h4 class="mb-3">Indoor/Outdoor Games</h4>
+                            <p>Engage in a variety of indoor and outdoor games, including table tennis, badminton, and lawn chess, perfect for family fun and friendly competition.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Section -->
+    <section class="accommodation-section" id="accommodation">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Our Accommodations</h2>
+                    <p class="lead mb-5">Choose from our variety of luxurious stay options</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card accommodation-card animate">
+                        <img src="./assets/cottage.jpeg" class="card-img-top accommodation-img" alt="Luxury Cottage" loading="lazy">
+                        <div class="price-tag">₹2000/night</div>
+                        <div class="card-body">
+                            <h4 class="card-title">Luxury Cottage</h4>
+                            <p class="card-text">Our spacious cottages offer privacy and comfort with private gardens, king-size beds, and modern amenities.</p>
+                            <a href="tel:+917076444499" class="btn btn-primary w-100">Contact Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card accommodation-card animate" style="animation-delay: 0.2s;">
+                        <img src="./assets/delux.jpeg" class="card-img-top accommodation-img" alt="Couple Room" loading="lazy">
+                        <div class="price-tag">₹2500/night</div>
+                        <div class="card-body">
+                            <h4 class="card-title">Couple Room</h4>
+                            <p class="card-text">Elegantly designed rooms with premium furnishings, Couple Friendly Rooms, bathrooms, and stunning dam views.</p>
+                            <a href="tel:+917076444499" class="btn btn-primary w-100">Contact Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="card accommodation-card animate" style="animation-delay: 0.4s;">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80" class="card-img-top accommodation-img" alt="Glamping Tent" loading="lazy">
+                        <div class="price-tag">₹1200/night</div>
+                        <div class="card-body">
+                            <h4 class="card-title">Glamping Tent</h4>
+                            <p class="card-text">Experience nature in comfort with our luxury tents featuring real beds, electricity, and private bathrooms.</p>
+                            <a href="tel:+917076444499" class="btn btn-primary w-100">Contact Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enhanced Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Gallery</h2>
+                    <p class="lead mb-5">Explore our resort through photos and videos</p>
+                </div>
+            </div>
+            
+            <!-- Gallery Filter Buttons -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="d-flex flex-wrap justify-content-center gallery-filter">
+                        <button class="btn btn-filter active" data-filter="all">All</button>
+                        <button class="btn btn-filter" data-filter="image">Photos</button>
+                        <button class="btn btn-filter" data-filter="video">Videos</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row gallery-container">
+                <!-- Image Items -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item image accommodation" data-type="image">
+                    <div class="gallery-card animate">
+                        <div class="gallery-media">
+                            <img src="./assets/cottage.jpeg" class="gallery-img" alt="Luxury Cottage" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Photo</span>
+                                    <h5 class="gallery-title">Luxury Cottage</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action view-image" data-src="./assets/cottage.jpeg" data-title="Luxury Cottage">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item image accommodation" data-type="image">
+                    <div class="gallery-card animate" style="animation-delay: 0.1s;">
+                        <div class="gallery-media">
+                            <img src="./assets/delux.jpeg" class="gallery-img" alt="Deluxe Room" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Photo</span>
+                                    <h5 class="gallery-title">Deluxe Room</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action view-image" data-src="./assets/delux.jpeg" data-title="Deluxe Room">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item image facilities" data-type="image">
+                    <div class="gallery-card animate" style="animation-delay: 0.2s;">
+                        <div class="gallery-media">
+                            <img src="./assets/swimmingpool.jpeg" class="gallery-img" alt="Swimming Pool" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Photo</span>
+                                    <h5 class="gallery-title">Swimming Pool</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action view-image" data-src="./assets/swimmingpool.jpeg" data-title="Swimming Pool">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item image facilities" data-type="image">
+                    <div class="gallery-card animate" style="animation-delay: 0.3s;">
+                        <div class="gallery-media">
+                            <img src="./assets/dining.jpeg" class="gallery-img" alt="Restaurant" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Photo</span>
+                                    <h5 class="gallery-title">Restaurant</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action view-image" data-src="./assets/dining.jpeg" data-title="Restaurant">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item image facilities" data-type="image">
+                    <div class="gallery-card animate" style="animation-delay: 0.4s;">
+                        <div class="gallery-media">
+                            <img src="./assets/music.jpeg" class="gallery-img" alt="Live Music" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Photo</span>
+                                    <h5 class="gallery-title">Live Music</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action view-image" data-src="./assets/music.jpeg" data-title="Live Music">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item image facilities" data-type="image">
+                    <div class="gallery-card animate" style="animation-delay: 0.5s;">
+                        <div class="gallery-media">
+                            <img src="./assets/game.jpeg" class="gallery-img" alt="Games Area" loading="lazy">
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Photo</span>
+                                    <h5 class="gallery-title">Games Area</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action view-image" data-src="./assets/game.jpeg" data-title="Games Area">
+                                            <i class="fas fa-expand"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Video Items -->
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item video facilities" data-type="video">
+                    <div class="gallery-card animate" style="animation-delay: 0.6s;">
+                        <div class="gallery-media">
+                            <video class="gallery-img" poster="./assets/swimmingpool.jpeg" preload="none">
+                                <source src="./assets/video6.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Video</span>
+                                    <h5 class="gallery-title">Swimming Pool</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action play-video" data-src="./assets/video6.mp4" data-title="Swimming Pool">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4 gallery-item video facilities" data-type="video">
+                    <div class="gallery-card animate" style="animation-delay: 0.7s;">
+                        <div class="gallery-media">
+                            <video class="gallery-img" poster="./assets/music.jpeg" preload="none">
+                                <source src="./assets/video4.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="gallery-overlay">
+                                <div class="gallery-content">
+                                    <span class="gallery-badge">Video</span>
+                                    <h5 class="gallery-title">Live Music</h5>
+                                    <div class="gallery-actions">
+                                        <button class="btn-action play-video" data-src="./assets/video4.mp4" data-title="Live Music">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    <button class="btn btn-primary" id="loadMore">Load More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal -->
+    <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="imageModalLabel">Image Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="" alt="" class="img-fluid" id="modalImage">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">Video Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <video controls class="w-100" id="modalVideo">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section py-5" style="background-color: var(--primary-light); color: var(--text-light);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title" style="color: var(--text-light);">Guest Reviews</h2>
+                    <p class="lead mb-5">What our guests say about their experience</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p class="card-text">"The resort exceeded all our expectations. The cottage was spacious and beautifully decorated, and the pool area was simply amazing. We'll definitely be back!"</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" class="rounded-circle me-3" width="50" alt="Guest" loading="lazy">
+                                <div>
+                                    <h6 class="mb-0">Karan Rawate</h6>
+                                    <small class="text-muted">Swargate, Pune</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                            </div>
+                            <p class="card-text">"The tent stay was a unique experience - all the comforts of a hotel room but with the adventure of camping. The food was exceptional, especially the thali options."</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" class="rounded-circle me-3" width="50" alt="Guest" loading="lazy">
+                                <div>
+                                    <h6 class="mb-0">Aaditya Kulkarni</h6>
+                                    <small class="text-muted">Kharadi, Pune</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                            </div>
+                            <p class="card-text">"Perfect for a romantic getaway. The live music evenings by the pool were magical, and the staff went above and beyond to make our anniversary special."</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="rounded-circle me-3" width="50" alt="Guest" loading="lazy">
+                                <div>
+                                    <h6 class="mb-0">Pranav Hawale</h6>
+                                    <small class="text-muted">Kothrud, Pune</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">Contact Us</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="contact-info text-center animate">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Location</h4>
+                        <p>(Panshet Dam) Kadave <br> Panshet Velhe Road Pune</p>
+                    </div>
+                    <div class="contact-info text-center animate" style="animation-delay: 0.2s;">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p>+91 70764 44499</p>
+                    </div>
+                    <div class="contact-info text-center animate" style="animation-delay: 0.4s;">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p>info@amrairesort.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card shadow-sm animate" style="animation-delay: 0.6s;">
+                    </div>
+                    <div class="mt-4 animate" style="animation-delay: 0.8s;">
+                        <div class="ratio ratio-16x9">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3786.6285797838327!2d73.62038017470428!3d18.364221573932454!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2990200313bd3%3A0xef82d448bd6af98c!2sAmrai%20Resort%20and%20Camping!5e0!3m2!1sen!2sin!4v1754212335703!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Enquiry Popup Modal -->
+    <div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content custom-modal text-center p-3">
+                <button type="button" class="btn-close position-absolute top-0 end-0 m-2" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                <div class="modal-body">
+                    <h5 class="fw-bold mb-2 text-dark">🌿 Enquiry for AMRAI RESORT & CAMPING</h5>
+                    <p class="text-muted small mb-3">Enter your details and we'll get back to you shortly!</p>
+
+                    <!-- Enquiry Form -->
+                    <form id="enquiryForm">
+                        <div class="mb-3 text-start">
+                            <input type="text" class="form-control form-control-md" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="mb-3 text-start">
+                            <input type="tel" class="form-control form-control-md" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 rounded-pill mt-2">Submit Enquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky WhatsApp and Contact Buttons -->
+    <a href="https://wa.me/9527737867?text=Hello%20Amrai%20Resort,%20I%20would%20like%20to%20inquire%20about%20a%20booking." class="fab-button whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="#contact" class="fab-button contact"><i class="fas fa-envelope"></i></a>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Bootstrap JS (required for modal) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var myModal = new bootstrap.Modal(document.getElementById('welcomeModal'));
+            myModal.show();
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', function() {
+                const navbar = document.querySelector('.navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Back to top and FAB buttons visibility
+            const backToTopButton = document.querySelector('.back-to-top');
+            const whatsappButton = document.querySelector('.fab-button.whatsapp');
+            const contactButton = document.querySelector('.fab-button.contact');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopButton.classList.add('active');
+                    whatsappButton.classList.add('active');
+                    contactButton.classList.add('active');
+                } else {
+                    backToTopButton.classList.remove('active');
+                    whatsappButton.classList.remove('active');
+                    contactButton.classList.remove('active');
+                }
+            });
+
+            // Smooth scrolling and navbar collapse on click
+            document.querySelectorAll('.navbar-nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                    }
+                    // Collapse navbar on mobile
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                            toggle: false
+                        });
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+            // Animation on scroll
+            function animateOnScroll() {
+                const elements = document.querySelectorAll('.animate');
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    if (elementPosition < screenPosition) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+
+            // Set initial state for animated elements
+            document.querySelectorAll('.animate').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(1.25rem)';
+                element.style.transition = 'all 0.6s ease-out';
+            });
+
+            window.addEventListener('scroll', animateOnScroll);
+            window.addEventListener('load', animateOnScroll);
+
+            // Gallery functionality
+            const filterButtons = document.querySelectorAll('.btn-filter');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filterValue = this.getAttribute('data-filter');
+                    
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                            item.style.display = 'block';
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                item.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+            
+            // Image modal functionality
+            const imageModal = new bootstrap.Modal(document.getElementById('imageModal'));
+            const viewImageButtons = document.querySelectorAll('.view-image');
+            
+            viewImageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const imageSrc = this.getAttribute('data-src');
+                    const imageTitle = this.getAttribute('data-title');
+                    
+                    document.getElementById('modalImage').src = imageSrc;
+                    document.getElementById('imageModalLabel').textContent = imageTitle;
+                    
+                    imageModal.show();
+                });
+            });
+            
+            // Video modal functionality
+            const videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+            const playVideoButtons = document.querySelectorAll('.play-video');
+            
+            playVideoButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const videoSrc = this.getAttribute('data-src');
+                    const videoTitle = this.getAttribute('data-title');
+                    
+                    const modalVideo = document.getElementById('modalVideo');
+                    modalVideo.src = videoSrc;
+                    document.getElementById('videoModalLabel').textContent = videoTitle;
+                    
+                    videoModal.show();
+                    
+                    // Play video when modal opens
+                    videoModal._element.addEventListener('shown.bs.modal', function() {
+                        modalVideo.play();
+                    });
+                    
+                    // Pause video when modal closes
+                    videoModal._element.addEventListener('hidden.bs.modal', function() {
+                        modalVideo.pause();
+                        modalVideo.currentTime = 0;
+                    });
+                });
+            });
+            
+            // Load more functionality
+            const loadMoreButton = document.getElementById('loadMore');
+            let currentItems = 8; // Initial number of items shown
+            
+            if (loadMoreButton) {
+                loadMoreButton.addEventListener('click', function() {
+                    const galleryItems = document.querySelectorAll('.gallery-item');
+                    
+                    for (let i = currentItems; i < currentItems + 4 && i < galleryItems.length; i++) {
+                        if (galleryItems[i].style.display !== 'none') {
+                            galleryItems[i].style.display = 'block';
+                            setTimeout(() => {
+                                galleryItems[i].style.opacity = '1';
+                                galleryItems[i].style.transform = 'scale(1)';
+                            }, 10);
+                        }
+                    }
+                    
+                    currentItems += 4;
+                    
+                    // Hide button if all items are shown
+                    if (currentItems >= galleryItems.length) {
+                        loadMoreButton.style.display = 'none';
+                    }
+                });
+            }
+
+            // Enhanced video handling
+            const video = document.querySelector('.video-background');
+            video.playsInline = true;
+            video.muted = true;
+            video.setAttribute('muted', '');
+            video.autoplay = true;
+
+            // Optimize video for mobile
+            function handleVideo() {
+                if (window.innerWidth <= 576) {
+                    video.style.objectFit = 'cover';
+                    video.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                } else {
+                    video.style.transform = 'translate(-50%, -50%)';
+                }
+            }
+
+            window.addEventListener('resize', handleVideo);
+            handleVideo();
+
+            // Handle video loading errors
+            video.addEventListener('error', function() {
+                console.log('Video failed to load, switching to fallback image');
+                video.style.display = 'none';
+                document.querySelector('.hero-section').style.background = `linear-gradient(rgba(26, 46, 31, 0.6), rgba(26, 46, 31, 0.6)), url('./images/hero-fallback.jpg') center/cover no-repeat`;
+            });
+
+            // Ensure video plays on mobile
+            video.addEventListener('loadedmetadata', function() {
+                video.play().catch(e => {
+                    console.log('Video autoplay prevented:', e);
+                    video.style.display = 'none';
+                    document.querySelector('.hero-section').style.background = `linear-gradient(rgba(26, 46, 31, 0.6), rgba(26, 46, 31, 0.6)), url('./images/hero-fallback.jpg') center/cover no-repeat`;
+                });
+            });
+
+            // Lazy load optimization
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            images.forEach(img => {
+                observer.observe(img);
+            });
+        });
+    </script>
+</body>
+</html>
